@@ -77,10 +77,9 @@ homebrew_casks:
     # quarantine flag Gatekeeper sets on downloaded archives.
     hooks:
       post:
-        install: |
-          if system_command("/usr/bin/xattr", args: ["-h"]).exit_status == 0
-            system_command "/usr/bin/xattr",
-                           args: ["-dr", "com.apple.quarantine", "#{staged_path}/svg2drawio"]
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/svg2drawio"]
           end
     caveats: |
       Agent Skill: teach your AI coding tool to drive svg2drawio with
