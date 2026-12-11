@@ -1,6 +1,6 @@
 # svg2drawio website
 
-The single-page site behind <https://svg2drawio.runlocal.dev>. Hand-rolled
+The site behind <https://svg2drawio.runlocal.dev>. Hand-rolled
 HTML/CSS — no SSG, no framework, no JS dependencies. Served as static files from
 a GCS bucket.
 
@@ -12,6 +12,8 @@ and `../../marina-website/`.
 ```
 website/
 ├── index.html      # the landing page
+├── convert-svg-to-drawio/index.html   # how-to guide
+├── svg-features/index.html            # supported SVG reference
 ├── styles.css      # all styles; light/dark via prefers-color-scheme
 ├── 404.html
 ├── robots.txt · sitemap.xml

@@ -295,3 +295,17 @@ footer.site .spacer { margin-left: auto; }
   text-align: center;
   gap: 8px;
 }
+
+/* ── Article pages (guide, supported SVG) ───────────────── */
+
+main.doc { max-width: 820px; padding-top: 32px; padding-bottom: 64px; }
+main.doc h1 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; letter-spacing: -.02em; margin: 8px 0 16px; }
+main.doc h2 { font-size: 24px; letter-spacing: -.01em; margin: 44px 0 12px; }
+main.doc h3 { font-size: 18px; margin: 28px 0 8px; }
+main.doc p.lede { font-size: 18px; color: var(--text-dim); }
+main.doc ul { padding-left: 22px; }
+main.doc details + details { margin-top: 10px; }
+.crumbs { font-size: 14px; color: var(--text-dim); margin: 0; }
+.crumbs a { color: var(--text-dim); }
+p.next { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
+nav.site a[aria-current="page"] { color: var(--text); }

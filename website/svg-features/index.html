@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Supported SVG features: SVG to draw.io element mapping — svg2drawio</title>
+  <meta name="description" content="Which SVG elements and attributes svg2drawio converts to native draw.io (mxGraph) shapes, edges and text, which it drops, and the command-line flags that change the output.">
+  <link rel="canonical" href="https://svg2drawio.runlocal.dev/svg-features/">
+
+  <meta name="theme-color" content="#f08705" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f151d" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Baptiste Collard">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="svg2drawio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://svg2drawio.runlocal.dev/svg-features/">
+  <meta property="og:title" content="Supported SVG features in svg2drawio">
+  <meta property="og:description" content="Element-by-element mapping from SVG to native draw.io cells, and what is not converted.">
+  <meta property="og:image" content="https://svg2drawio.runlocal.dev/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="svg2drawio: SVG in, editable draw.io out">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Supported SVG features in svg2drawio">
+  <meta name="twitter:description" content="Element-by-element mapping from SVG to native draw.io cells, and what is not converted.">
+  <meta name="twitter:image" content="https://svg2drawio.runlocal.dev/assets/og-image.png">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1.5" y="4" width="8" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="14.5" y="14" width="8" height="6" rx="1.5" fill="#f08705" stroke="#f08705" stroke-width="1.6"/>
+        <path d="M9.5 7h5.5a3 3 0 0 1 3 3v4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+      svg2drawio
+    </a>
+    <nav class="site">
+      <a href="/#install">Install</a>
+      <a href="/convert-svg-to-drawio/">Guide</a>
+      <a href="/svg-features/" class="hide-sm" aria-current="page">Supported SVG</a>
+      <a href="https://github.com/bcollard/svg2drawio">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc wrap">
+
+<p class="crumbs"><a href="/">svg2drawio</a> › Supported SVG features</p>
+
+<h1>Supported SVG features</h1>
+
+<p class="lede">
+  How each SVG element becomes a draw.io (mxGraph) cell, which attributes carry over,
+  and what is dropped. svg2drawio always prefers a native draw.io shape; it falls back
+  to an inline stencil only when draw.io has no equivalent.
+</p>
+
+<h2 id="elements">Elements</h2>
+
+<table class="map">
+  <thead><tr><th>SVG</th><th>draw.io</th></tr></thead>
+  <tbody>
+    <tr><td><code>rect</code></td><td>native rectangle; with <code>rx</code>/<code>ry</code>, <code>rounded=1;absoluteArcSize=1;arcSize=&lt;rx&gt;</code></td></tr>
+    <tr><td><code>circle</code>, <code>ellipse</code></td><td>native ellipse</td></tr>
+    <tr><td><code>line</code>, open <code>polyline</code>, straight open <code>path</code></td><td>edge with floating endpoints and waypoints</td></tr>
+    <tr><td><code>polygon</code>, filled <code>polyline</code>, curved or filled <code>path</code></td><td>vertex with an inline stencil (<code>shape=stencil(…)</code>)</td></tr>
+    <tr><td><code>text</code>, <code>tspan</code></td><td>text cell with font family, size, colour, weight, style and alignment</td></tr>
+    <tr><td><code>image</code></td><td><code>shape=image</code>; data URIs rewritten the way draw.io stores them</td></tr>
+    <tr><td><code>g</code></td><td>draw.io group, children rebased on the group origin</td></tr>
+    <tr><td><code>use</code>, <code>symbol</code></td><td>expanded in place before conversion</td></tr>
+    <tr><td><code>a</code>, <code>switch</code>, nested <code>svg</code></td><td>converted like a group</td></tr>
+  </tbody>
+</table>
+
+<h2 id="styling">Styling</h2>
+
+<table class="map">
+  <thead><tr><th>SVG</th><th>draw.io</th></tr></thead>
+  <tbody>
+    <tr><td><code>fill</code>, <code>stroke</code>, <code>stroke-width</code></td><td><code>fillColor</code>, <code>strokeColor</code>, <code>strokeWidth</code></td></tr>
+    <tr><td><code>opacity</code>, <code>fill-opacity</code>, <code>stroke-opacity</code></td><td><code>opacity</code>, <code>fillOpacity</code>, <code>strokeOpacity</code></td></tr>
+    <tr><td><code>stroke-dasharray</code></td><td><code>dashed=1;dashPattern=…</code></td></tr>
+    <tr><td><code>stroke-linecap</code>, <code>stroke-linejoin</code></td><td>line caps and joins</td></tr>
+    <tr><td><code>linearGradient</code>, <code>radialGradient</code></td><td><code>fillColor</code> + <code>gradientColor</code> + <code>gradientDirection</code> (first and last stop)</td></tr>
+    <tr><td><code>marker-start</code>, <code>marker-end</code></td><td><code>startArrow</code> / <code>endArrow</code> block arrowheads</td></tr>
+    <tr><td><code>&lt;style&gt;</code> rules, <code>class</code>, <code>style=""</code></td><td>resolved through the CSS cascade before conversion</td></tr>
+    <tr><td><code>display</code>, <code>visibility</code></td><td>hidden elements are skipped</td></tr>
+    <tr><td>inherited properties on <code>g</code></td><td>passed down to the children</td></tr>
+  </tbody>
+</table>
+
+<h2 id="geometry">Geometry</h2>
+
+<table class="map">
+  <thead><tr><th>SVG</th><th>draw.io</th></tr></thead>
+  <tbody>
+    <tr><td><code>transform</code> (translate, scale, rotate)</td><td>baked into coordinates; rotation of rectangles and ellipses survives as <code>rotation=</code></td></tr>
+    <tr><td><code>transform</code> with skew or mirroring</td><td>baked into a stencil path</td></tr>
+    <tr><td><code>viewBox</code>, <code>width</code>, <code>height</code></td><td>page size and user-unit scale</td></tr>
+    <tr><td>path arcs (<code>A</code>)</td><td>converted to cubic curves</td></tr>
+  </tbody>
+</table>
+
+<h2 id="not-converted">Not converted</h2>
+
+<table class="map">
+  <thead><tr><th>SVG</th><th>What happens</th></tr></thead>
+  <tbody>
+    <tr><td><code>clipPath</code>, <code>mask</code></td><td>the element is drawn unclipped</td></tr>
+    <tr><td><code>filter</code> (shadows, blur)</td><td>ignored</td></tr>
+    <tr><td><code>pattern</code> fills</td><td>become no fill</td></tr>
+    <tr><td><code>fill-rule="evenodd"</code></td><td>no mxGraph equivalent; holes may fill in</td></tr>
+    <tr><td><code>textPath</code></td><td>text placed at its anchor point, not along the curve</td></tr>
+    <tr><td><code>foreignObject</code></td><td>ignored, including HTML labels from Mermaid (see the <a href="/convert-svg-to-drawio/#mermaid">Mermaid note</a>)</td></tr>
+    <tr><td><code>animate</code>, <code>animateTransform</code>, <code>animateMotion</code></td><td>ignored; the static frame is converted</td></tr>
+  </tbody>
+</table>
+
+<p>
+  Text box sizes are estimated from font metrics, because draw.io lays out text itself.
+  A long label may need a nudge after import.
+</p>
+
+<h2 id="flags">Flags that change the output</h2>
+
+<table class="map">
+  <thead><tr><th>Flag</th><th>Default</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><td><code>-o</code>, <code>--out</code></td><td>next to the input</td><td>output file or directory; <code>-</code> writes to stdout</td></tr>
+    <tr><td><code>--decimals</code></td><td><code>2</code></td><td>rounding of coordinates; <code>-1</code> keeps full precision</td></tr>
+    <tr><td><code>--scale</code></td><td><code>1</code></td><td>multiplies every coordinate</td></tr>
+    <tr><td><code>--no-groups</code></td><td>off</td><td>flattens SVG groups</td></tr>
+    <tr><td><code>--no-edges</code></td><td>off</td><td>lines and polylines become shapes, not connectors</td></tr>
+    <tr><td><code>--name</code></td><td>file name</td><td>name of the diagram page</td></tr>
+    <tr><td><code>-q</code>, <code>--quiet</code></td><td>off</td><td>no per-file output line</td></tr>
+  </tbody>
+</table>
+
+<h2 id="stencils">How inline stencils are encoded</h2>
+
+<p>
+  draw.io reads <code>shape=stencil(&lt;data&gt;)</code> with <code>Graph.decompress</code>:
+  base64 decode, raw inflate, <code>decodeURIComponent</code>. svg2drawio writes the
+  stencil XML through the reverse steps, so the shapes are the same kind of object
+  draw.io creates for its own custom shapes. They stay editable from the format panel:
+  fill, stroke and size.
+</p>
+
+<p class="next">
+  <a class="btn btn-primary" href="/convert-svg-to-drawio/">How to convert an SVG</a>
+  <a class="btn btn-ghost" href="https://github.com/bcollard/svg2drawio/issues">Report an unsupported SVG</a>
+</p>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>MIT licensed · built by Baptiste Collard</span>
+    <span class="spacer"></span>
+    <a href="/convert-svg-to-drawio/">Guide</a>
+    <a href="/svg-features/">Supported SVG</a>
+    <a href="https://github.com/bcollard/svg2drawio">GitHub</a>
+    <a href="https://github.com/bcollard/svg2drawio/releases">Releases</a>
+  </div>
+</footer>
+
+<!-- Google tag (gtag.js), loaded after the page renders so it does not delay LCP -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3VCYN40JP5');
+  addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3VCYN40JP5';
+    document.head.appendChild(s);
+  });
+</script>
+</body>
+</html>
