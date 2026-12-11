@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>How to convert SVG to draw.io (editable shapes, not an image) — svg2drawio</title>
+  <meta name="description" content="Convert an SVG file into an editable draw.io diagram: install svg2drawio, run one command, open the .drawio file. Covers batch conversion, pasting into diagrams.net and SVGs from Mermaid or AI tools.">
+  <link rel="canonical" href="https://svg2drawio.runlocal.dev/convert-svg-to-drawio/">
+
+  <meta name="theme-color" content="#f08705" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f151d" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Baptiste Collard">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="svg2drawio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://svg2drawio.runlocal.dev/convert-svg-to-drawio/">
+  <meta property="og:title" content="How to convert SVG to draw.io, with editable shapes">
+  <meta property="og:description" content="Turn an SVG into a .drawio diagram of native rectangles, ellipses, edges and text, instead of a single embedded image.">
+  <meta property="og:image" content="https://svg2drawio.runlocal.dev/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="svg2drawio: SVG in, editable draw.io out">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to convert SVG to draw.io, with editable shapes">
+  <meta name="twitter:description" content="Turn an SVG into a .drawio diagram of native draw.io shapes instead of a single embedded image.">
+  <meta name="twitter:image" content="https://svg2drawio.runlocal.dev/assets/og-image.png">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1.5" y="4" width="8" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="14.5" y="14" width="8" height="6" rx="1.5" fill="#f08705" stroke="#f08705" stroke-width="1.6"/>
+        <path d="M9.5 7h5.5a3 3 0 0 1 3 3v4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+      svg2drawio
+    </a>
+    <nav class="site">
+      <a href="/#install">Install</a>
+      <a href="/convert-svg-to-drawio/" aria-current="page">Guide</a>
+      <a href="/svg-features/" class="hide-sm">Supported SVG</a>
+      <a href="https://github.com/bcollard/svg2drawio">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc wrap">
+
+<p class="crumbs"><a href="/">svg2drawio</a> › Guide</p>
+
+<h1>How to convert an SVG to an editable draw.io diagram</h1>
+
+<p class="lede">
+  draw.io (diagrams.net) can insert an SVG, but it lands as one image cell: you can move
+  it and resize it, not edit what is inside. To get shapes you can select, recolour and
+  reconnect, convert the SVG into draw.io's own format first. This page shows how with
+  <code>svg2drawio</code>, a free command-line tool.
+</p>
+
+<h2 id="steps">The short version</h2>
+
+<pre><code><span class="c"># 1. Install (macOS or Linux)</span>
+<span class="p">brew</span> tap bcollard/svg2drawio
+<span class="p">brew</span> install --cask svg2drawio
+
+<span class="c"># 2. Convert</span>
+<span class="p">svg2drawio</span> diagram.svg        <span class="c"># → diagram.drawio</span>
+
+<span class="c"># 3. Open diagram.drawio in draw.io</span></code></pre>
+
+<p>
+  Without Homebrew, install with a Go toolchain:
+  <code>go install github.com/bcollard/svg2drawio/cmd/svg2drawio@latest</code>,
+  or download a binary from the
+  <a href="https://github.com/bcollard/svg2drawio/releases">releases page</a>.
+</p>
+
+<h2 id="open">Open the result in draw.io</h2>
+
+<p>The output is a standard <code>.drawio</code> file. Any draw.io front end reads it:</p>
+<ul>
+  <li><strong>draw.io desktop:</strong> File › Open, or double-click the file.</li>
+  <li><strong>app.diagrams.net in a browser:</strong> File › Open from › Device.</li>
+  <li><strong>VS Code:</strong> the Draw.io Integration extension opens <code>.drawio</code> files in an editor tab.</li>
+  <li><strong>Confluence or Jira draw.io apps:</strong> import the file from the editor's File menu.</li>
+</ul>
+
+<h3 id="paste">Paste instead of opening a file</h3>
+<p>
+  To add the converted shapes to a diagram you already have open, write the XML to
+  standard output and paste it through <em>Extras › Edit Diagram</em>:
+</p>
+<pre><code><span class="p">svg2drawio</span> -o - diagram.svg | pbcopy     <span class="c"># macOS</span>
+<span class="p">svg2drawio</span> -o - diagram.svg | xclip -sel c  <span class="c"># Linux</span></code></pre>
+
+<h2 id="batch">Convert many SVGs at once</h2>
+
+<pre><code><span class="c"># A folder of icons → one .drawio per SVG, in out/</span>
+<span class="p">svg2drawio</span> -o out/ icons/
+
+<span class="c"># Several SVGs → one .drawio file, one page per SVG</span>
+<span class="p">svg2drawio</span> -o all.drawio a.svg b.svg c.svg</code></pre>
+
+<p>
+  It runs without network access, so it fits in a CI job or a pre-commit hook that
+  keeps <code>.drawio</code> files in step with exported SVGs.
+</p>
+
+<h2 id="result">What you get in draw.io</h2>
+
+<table class="map">
+  <thead><tr><th>In the SVG</th><th>In draw.io</th></tr></thead>
+  <tbody>
+    <tr><td><code>rect</code>, <code>circle</code>, <code>ellipse</code></td><td>native rectangles and ellipses, same fill and stroke</td></tr>
+    <tr><td><code>line</code>, <code>polyline</code>, straight <code>path</code></td><td>connectors with draggable endpoints; markers become arrowheads</td></tr>
+    <tr><td><code>text</code></td><td>editable labels with font, size, weight and colour</td></tr>
+    <tr><td>curved or filled <code>path</code>, <code>polygon</code></td><td>custom shapes (inline stencils) you can resize and recolour</td></tr>
+    <tr><td><code>g</code></td><td>draw.io groups</td></tr>
+  </tbody>
+</table>
+
+<p>
+  The full element-by-element list, with what is dropped, is on
+  <a href="/svg-features/">Supported SVG features</a>.
+</p>
+
+<h2 id="sources">SVGs from other tools</h2>
+
+<h3 id="mermaid">Mermaid</h3>
+<p>
+  Mermaid draws its labels as HTML inside <code>foreignObject</code> by default, and
+  draw.io has no equivalent, so those labels are dropped. Render with SVG text labels
+  instead, then convert:
+</p>
+<pre><code><span class="c"># mermaid.json</span>
+{ "htmlLabels": false, "flowchart": { "htmlLabels": false } }
+
+<span class="p">mmdc</span> -i flow.mmd -o flow.svg -c mermaid.json
+<span class="p">svg2drawio</span> flow.svg</code></pre>
+
+<h3 id="ai">SVGs written by an AI assistant</h3>
+<p>
+  Diagrams written by Claude, ChatGPT and similar tools often style shapes through a
+  <code>&lt;style&gt;</code> block and <code>class</code> attributes. svg2drawio applies
+  those CSS rules before converting, so the colours carry over. For coding agents, the
+  binary ships an Agent Skill: <code>svg2drawio skill install</code>.
+</p>
+
+<h3 id="design">Figma, Inkscape, Illustrator exports</h3>
+<p>
+  Exported SVGs convert as long as the content is vector shapes and text. Text that
+  was converted to outlines on export stays outlines (filled paths), so keep text as
+  text when you export if you want to edit it in draw.io.
+</p>
+
+<h2 id="faq">Common problems</h2>
+
+<details>
+  <summary>A label is cut off or wraps differently</summary>
+  <p>
+    draw.io lays out text itself, so svg2drawio estimates each label's box from the font
+    metrics. Long labels may need a nudge, or switch off word wrap on the cell.
+  </p>
+</details>
+
+<details>
+  <summary>A shape is missing or has no fill</summary>
+  <p>
+    <code>clipPath</code>, <code>mask</code>, <code>filter</code> and pattern fills have
+    no draw.io equivalent and are ignored; a pattern fill becomes no fill. See
+    <a href="/svg-features/#not-converted">what is not converted</a>.
+  </p>
+</details>
+
+<details>
+  <summary>Coordinates are too small or too large</summary>
+  <p>
+    Use <code>--scale 2</code> (or any factor) to multiply every coordinate. The page
+    size comes from the SVG's <code>viewBox</code>, <code>width</code> and
+    <code>height</code>.
+  </p>
+</details>
+
+<details>
+  <summary>I want every element ungrouped</summary>
+  <p>
+    <code>--no-groups</code> flattens SVG groups. <code>--no-edges</code> turns lines into
+    plain shapes instead of connectors.
+  </p>
+</details>
+
+<p class="next">
+  <a class="btn btn-primary" href="/#install">Install svg2drawio</a>
+  <a class="btn btn-ghost" href="/svg-features/">Supported SVG features</a>
+</p>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>MIT licensed · built by Baptiste Collard</span>
+    <span class="spacer"></span>
+    <a href="/convert-svg-to-drawio/">Guide</a>
+    <a href="/svg-features/">Supported SVG</a>
+    <a href="https://github.com/bcollard/svg2drawio">GitHub</a>
+    <a href="https://github.com/bcollard/svg2drawio/releases">Releases</a>
+  </div>
+</footer>
+
+<!-- Google tag (gtag.js), loaded after the page renders so it does not delay LCP -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3VCYN40JP5');
+  addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3VCYN40JP5';
+    document.head.appendChild(s);
+  });
+</script>
+</body>
+</html>

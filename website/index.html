@@ -3,14 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCYN40JP5"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-3VCYN40JP5');
-  </script>
 
   <title>svg2drawio — turn SVG files into editable draw.io diagrams</title>
   <meta name="description" content="A single-binary CLI that converts SVG files into .drawio diagrams of native draw.io shapes: real rectangles, ellipses, edges and text you can edit.">
@@ -59,8 +51,8 @@
     <nav class="site">
       <a href="#install">Install</a>
       <a href="#usage">Usage</a>
-      <a href="#mapping" class="hide-sm">What converts</a>
-      <a href="#agents" class="hide-sm">Agents</a>
+      <a href="/convert-svg-to-drawio/">Guide</a>
+      <a href="/svg-features/" class="hide-sm">Supported SVG</a>
       <a href="https://github.com/bcollard/svg2drawio">GitHub</a>
     </nav>
   </div>
@@ -169,6 +161,7 @@
 <span class="c"># Straight into draw.io's Extras → Edit Diagram box</span>
 <span class="p">svg2drawio</span> -o - diagram.svg | pbcopy
 </code></pre>
+    <p>Step by step, including Mermaid and AI-generated SVGs: <a href="/convert-svg-to-drawio/">how to convert an SVG to draw.io</a>.</p>
   </div>
 </section>
 
@@ -226,6 +219,7 @@
         <tr><td><code>viewBox</code>, <code>width</code>, <code>height</code></td><td>page size and user-unit scale</td></tr>
       </tbody>
     </table>
+    <p>Styling, geometry, what is dropped and every flag: <a href="/svg-features/">supported SVG features</a>.</p>
   </div>
 </section>
 
@@ -289,11 +283,26 @@
   <div class="wrap">
     <span>MIT licensed · built by Baptiste Collard</span>
     <span class="spacer"></span>
+    <a href="/convert-svg-to-drawio/">Guide</a>
+    <a href="/svg-features/">Supported SVG</a>
     <a href="https://github.com/bcollard/svg2drawio">GitHub</a>
     <a href="https://github.com/bcollard/svg2drawio/releases">Releases</a>
     <a href="https://github.com/bcollard/svg2drawio/blob/main/SKILL.md">Agent Skill</a>
   </div>
 </footer>
 
+<!-- Google tag (gtag.js), loaded after the page renders so it does not delay LCP -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3VCYN40JP5');
+  addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3VCYN40JP5';
+    document.head.appendChild(s);
+  });
+</script>
 </body>
 </html>
